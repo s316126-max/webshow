@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>瑪利歐吃香菇 | 電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <!-- 免費網路像素字體：Press Start 2P 與 DotGothic16 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 復古 CRT 螢幕掃描線遮罩 -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- 頂部街機 HUD 狀態列 -->
+  <div class="hud-bar" role="banner">
+    <div class="container hud-inner">
+      <div class="hud-group">
+        <span><span class="hud-label">PROJECT</span> <span class="hud-value">ARCADE</span></span>
+        <span><span class="hud-label">STAGE</span> <span class="hud-value">01</span></span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-value blink">★ READY PLAYER 1 ★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分頁精簡導覽標頭 -->
+  <header class="site-header site-header--compact">
+    <div class="container subpage-header-inner">
+      <div class="brand-mini">
+        <a href="index.html" class="brand-mini-title">電腦遊戲製作課程專題</a>
+        <span class="brand-mini-sub">MAKECODE ARCADE / GAME:BIT</span>
+      </div>
+      <nav class="nav-links" aria-label="遊戲分頁導覽">
+        <a class="btn-pixel btn-pixel--sm btn-pixel--dark" href="index.html">◄ 首頁</a>
+        <a class="btn-pixel btn-pixel--sm btn-pixel--red" href="mario.html" aria-current="page">01 瑪利歐</a>
+        <a class="btn-pixel btn-pixel--sm btn-pixel--cyan" href="asteroid.html">02 隕石危機</a>
+        <a class="btn-pixel btn-pixel--sm btn-pixel--green" href="invaders.html">03 太空侵略者</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- 區塊 1：遊戲標題與介紹段落 -->
+      <section class="pixel-panel pixel-panel--accent-red" aria-labelledby="game-title">
+        <div class="game-hero">
+          <div>
+            <h1 id="game-title" class="game-hero-title">1. 瑪利歐吃香菇</h1>
+            <p class="game-hero-sub">MARIO MUSHROOM RUSH // STAGE 01</p>
+          </div>
+          <div class="game-badges">
+            <span class="badge-pixel">動作蒐集</span>
+            <span class="badge-pixel">限時積分</span>
+            <span class="badge-pixel">Game:Bit 相容</span>
+          </div>
+        </div>
+
+        <p class="intro-text">
+          控制瑪利歐在畫面中靈活移動，努力吃掉香菇得分，同時小心躲避追逐而來的烏龜！
+        </p>
+        <p class="intro-text">
+          本作品使用 Game:Bit 2.8 吋遊戲開發擴展板與 Microsoft MakeCode Arcade 製作，透過倒數計時、生命值與烏龜追蹤機制，讓玩家體驗刺激又懷舊的掌上型遊戲樂趣。
+        </p>
+      </section>
+
+      <!-- 區塊 2：遊戲規格表格 -->
+      <section class="pixel-panel pixel-panel--accent-yellow" aria-labelledby="spec-heading">
+        <h2 id="spec-heading" class="section-heading">
+          <span>遊戲規格表</span>
+          <span class="section-tag">SPECIFICATIONS</span>
+        </h2>
+
+        <div class="table-scroll">
+          <table class="spec-table">
+            <caption>MakeCode Arcade 課程專題 — 遊戲設計規格</caption>
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">規格</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">遊戲名稱</th>
+                <td>瑪利歐遊戲</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲類型</th>
+                <td>掌上遊戲</td>
+              </tr>
+              <tr>
+                <th scope="row">開發平台</th>
+                <td>Game:Bit 2.8 吋遊戲開發擴展板、Microsoft MakeCode Arcade</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲角色</th>
+                <td>瑪利歐、香菇、烏龜</td>
+              </tr>
+              <tr>
+                <th scope="row">遊戲目標</th>
+                <td>控制瑪利歐吃掉香菇，同時躲避烏龜</td>
+              </tr>
+              <tr>
+                <th scope="row">基本玩法</th>
+                <td>玩家操控瑪利歐，移動以吃香菇並躲避烏龜</td>
+              </tr>
+              <tr>
+                <th scope="row">難度提升</th>
+                <td>增加倒數計時和生命值；讓烏龜追著瑪利歐跑</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 區塊 3：MakeCode Arcade 遊戲嵌入區塊 -->
+      <section class="pixel-panel pixel-panel--accent-cyan" aria-labelledby="play-heading">
+        <h2 id="play-heading" class="section-heading">
+          <span>線上試玩區</span>
+          <span class="section-tag">PLAY NOW</span>
+        </h2>
+
+        <div class="arcade-bezel">
+          <div class="arcade-bezel-top">
+            <span><span class="power-led" aria-hidden="true"></span>POWER ON</span>
+            <span>MAKECODE ARCADE SIMULATOR</span>
+          </div>
+
+          <div class="arcade-embed-wrapper">
+            <iframe
+              src="https://arcade.makecode.com/---run?id=S78269-56371-73513-64641"
+              title="瑪利歐吃香菇 — MakeCode Arcade 遊戲模擬器"
+              allowfullscreen="allowfullscreen"
+              sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
+              frameborder="0"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="arcade-bezel-bottom">
+            <span>操作：<span class="key-cap">↑</span><span class="key-cap">↓</span><span class="key-cap">←</span><span class="key-cap">→</span> 移動 ｜ <span class="key-cap">A</span> 開始／重玩</span>
+            <span>Game:Bit 實體按鍵可直接對應</span>
+          </div>
+        </div>
+
+        <div class="embed-note">
+          <strong>遊戲來源：</strong>已嵌入 MakeCode Arcade 正式分享版本
+          （ID：<code>S78269-56371-73513-64641</code>）。點擊模擬器畫面即可開始遊玩！
+        </div>
+
+        <!-- 底部返回與上下頁導覽 -->
+        <div class="page-pager">
+          <a class="btn-pixel btn-pixel--dark" href="index.html">◄ 返回遊戲列表</a>
+          <a class="btn-pixel btn-pixel--cyan" href="asteroid.html">前往：02 隕石危機 ►</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-highlight">© 2026 COMPUTER GAME DESIGN PROJECT</span>
+      <p>電腦遊戲製作課程專題 ｜ 使用 Microsoft MakeCode Arcade &amp; Game:Bit 製作</p>
+    </div>
+  </footer>
+</body>
+</html>

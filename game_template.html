@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [替換處 1] 請依遊戲修改頁面標題，例如：瑪利歐吃香菇 / 隕石危機 / 太空侵略者 -->
+  <title>太空侵略者 | 電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <!-- 免費網路像素字體：Press Start 2P 與 DotGothic16 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    ============================================================
+    使用說明：本檔案為通用遊戲分頁範本 (game_template.html)
+    請複製本檔案並分別另存為：
+      1. mario.html     （瑪利歐吃香菇）
+      2. asteroid.html  （隕石危機）
+      3. invaders.html  （太空侵略者）
+    接著依照註解標記 [替換處 1] ~ [替換處 6] 修改文字、表格與 iframe URL。
+    目前預設填入的範例內容為「太空侵略者」（因未檢附原範例，已提供完整預設結構）。
+    ============================================================
+  -->
+
+  <!-- 復古 CRT 螢幕掃描線遮罩 -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- 頂部街機 HUD 狀態列 -->
+  <div class="hud-bar" role="banner">
+    <div class="container hud-inner">
+      <div class="hud-group">
+        <span><span class="hud-label">PROJECT</span> <span class="hud-value">ARCADE</span></span>
+        <!-- [替換處 2] 可修改關卡編號，例如：01 / 02 / 03 -->
+        <span><span class="hud-label">STAGE</span> <span class="hud-value">03</span></span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-value blink">★ READY PLAYER 1 ★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分頁精簡導覽標頭 -->
+  <header class="site-header site-header--compact">
+    <div class="container subpage-header-inner">
+      <div class="brand-mini">
+        <a href="index.html" class="brand-mini-title">電腦遊戲製作課程專題</a>
+        <span class="brand-mini-sub">MAKECODE ARCADE / GAME:BIT</span>
+      </div>
+      <nav class="nav-links" aria-label="遊戲分頁導覽">
+        <a class="btn-pixel btn-pixel--sm btn-pixel--dark" href="index.html">◄ 首頁</a>
+        <a class="btn-pixel btn-pixel--sm btn-pixel--red" href="mario.html">01 瑪利歐</a>
+        <a class="btn-pixel btn-pixel--sm btn-pixel--cyan" href="asteroid.html">02 隕石危機</a>
+        <a class="btn-pixel btn-pixel--sm btn-pixel--green" href="invaders.html">03 太空侵略者</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- 區塊 1：遊戲標題與介紹段落 -->
+      <section class="pixel-panel pixel-panel--accent-green" aria-labelledby="game-title">
+        <div class="game-hero">
+          <div>
+            <!-- [替換處 3] 遊戲標題與英文副標題 -->
+            <h1 id="game-title" class="game-hero-title">太空侵略者</h1>
+            <p class="game-hero-sub">SPACE INVADERS // STAGE 03</p>
+          </div>
+          <div class="game-badges">
+            <span class="badge-pixel">經典射擊</span>
+            <span class="badge-pixel">單人挑戰</span>
+            <span class="badge-pixel">Game:Bit 相容</span>
+          </div>
+        </div>
+
+        <!-- [替換處 4] 遊戲介紹段落 -->
+        <p class="intro-text">
+          外星艦隊正成群逼近地球防線！在《太空侵略者》中，玩家必須操控防衛戰機於螢幕底部靈活左右移動，發射雷射光束擊落上方步步進逼的侵略者，同時小心閃避敵方反擊子彈。
+        </p>
+        <p class="intro-text">
+          本遊戲運用 MakeCode Arcade 的「發射物（Projectile）」、「陣列/重複生成」與「碰撞偵測（Overlap）」積木概念打造，讓玩家在刺激的復古射擊節奏中體驗程式邏輯與遊戲平衡設計。
+        </p>
+      </section>
+
+      <!-- 區塊 2：遊戲規格表格 -->
+      <section class="pixel-panel pixel-panel--accent-yellow" aria-labelledby="spec-heading">
+        <h2 id="spec-heading" class="section-heading">
+          <span>遊戲規格表</span>
+          <span class="section-tag">SPECIFICATIONS</span>
+        </h2>
+
+        <!-- [替換處 5] 依各款遊戲修改表格內容（保留 8 列欄位結構） -->
+        <div class="table-scroll">
+          <table class="spec-table">
+            <caption>MakeCode Arcade 課程專題 — 遊戲設計規格</caption>
+            <tbody>
+              <tr>
+                <th scope="row">遊戲名稱</th>
+                <td>太空侵略者（Space Invaders）</td>
+              </tr>
+              <tr>
+                <th scope="row">類型</th>
+                <td>2D 復古固定畫面射擊遊戲（Shoot 'em up）</td>
+              </tr>
+              <tr>
+                <th scope="row">平台</th>
+                <td>Microsoft MakeCode Arcade 網頁模擬器 / Game:Bit 掌機</td>
+              </tr>
+              <tr>
+                <th scope="row">角色</th>
+                <td>地球防衛戰機（玩家）、外星侵略者艦隊（敵方）、神秘飛碟（加分目標）</td>
+              </tr>
+              <tr>
+                <th scope="row">目標</th>
+                <td>在外星敵軍抵達畫面底部防線前，擊落所有入侵者並獲得最高分數。</td>
+              </tr>
+              <tr>
+                <th scope="row">基本玩法</th>
+                <td>使用左右方向鍵移動戰機位置，按下 A 鍵（或空白鍵）向上發射雷射光束擊毀敵人；每次命中即可加分，被敵軍子彈擊中或被觸碰則扣除生命值。</td>
+              </tr>
+              <tr>
+                <th scope="row">難度提升</th>
+                <td>隨著波次推進與剩餘敵軍數量減少，外星人移動速度與下降頻率會逐步加快，敵方反擊子彈也變得更密集。</td>
+              </tr>
+              <tr>
+                <th scope="row">額外挑戰</th>
+                <td>加入連擊分數倍率、防護罩掩體耐久度設計，以及隨機橫越畫面上方的紅色飛碟獎勵關卡，挑戰個人最高分紀錄。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 區塊 3：MakeCode Arcade 遊戲嵌入區塊 -->
+      <section class="pixel-panel pixel-panel--accent-cyan" aria-labelledby="play-heading">
+        <h2 id="play-heading" class="section-heading">
+          <span>線上試玩區</span>
+          <span class="section-tag">PLAY NOW</span>
+        </h2>
+
+        <div class="arcade-bezel">
+          <div class="arcade-bezel-top">
+            <span><span class="power-led" aria-hidden="true"></span>POWER ON</span>
+            <span>MAKECODE ARCADE SIMULATOR</span>
+          </div>
+
+          <!--
+            [替換處 6] 將 iframe 的 src 替換為你的 MakeCode Arcade 發布網址
+            範例佔位符：
+              - 瑪利歐吃香菇：https://arcade.makecode.com/---placeholder-mario
+              - 隕石危機：    https://arcade.makecode.com/---placeholder-asteroid
+              - 太空侵略者：  https://arcade.makecode.com/---placeholder-invaders
+          -->
+          <div class="arcade-embed-wrapper">
+            <iframe
+              src="https://arcade.makecode.com/---placeholder-game-id"
+              title="MakeCode Arcade 遊戲模擬器嵌入區塊"
+              frameborder="0"
+              allowfullscreen
+              sandbox="allow-popups allow-forms allow-scripts allow-same-origin"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="arcade-bezel-bottom">
+            <span>操作：<span class="key-cap">←</span><span class="key-cap">→</span> 移動 ｜ <span class="key-cap">A</span> / <span class="key-cap">Space</span> 射擊</span>
+            <span>Game:Bit 實體按鍵可直接對應</span>
+          </div>
+        </div>
+
+        <div class="embed-note">
+          <strong>開發者提醒：</strong>目前嵌入網址為通用佔位符
+          <code>https://arcade.makecode.com/---placeholder-game-id</code>。
+          發布 MakeCode Arcade 專案後，請將「分享（Share）→ 內嵌（Embed）」取得的模擬器網址貼回上方 <code>src</code> 屬性即可直接遊玩。
+        </div>
+
+        <!-- 底部返回與上下頁導覽 -->
+        <div class="page-pager">
+          <a class="btn-pixel btn-pixel--dark" href="index.html">◄ 返回遊戲列表</a>
+          <a class="btn-pixel btn-pixel--cyan" href="mario.html">前往：01 瑪利歐吃香菇 ►</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-highlight">© 2026 COMPUTER GAME DESIGN PROJECT</span>
+      <p>電腦遊戲製作課程專題 ｜ 使用 Microsoft MakeCode Arcade &amp; Game:Bit 製作</p>
+    </div>
+  </footer>
+</body>
+</html>

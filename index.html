@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</title>
+  <!-- 免費網路像素字體：Press Start 2P（英文/數字）與 DotGothic16（繁中/像素漢字） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 復古 CRT 螢幕掃描線遮罩（純裝飾、不擋滑鼠點擊） -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- 頂部街機 HUD 狀態列 -->
+  <div class="hud-bar" role="banner">
+    <div class="container hud-inner">
+      <div class="hud-group">
+        <span><span class="hud-label">PLAYER</span> <span class="hud-value">1P</span></span>
+        <span><span class="hud-label">GAMES</span> <span class="hud-value">03</span></span>
+        <span><span class="hud-label">STAGE</span> <span class="hud-value">1-1</span></span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-value blink">★ INSERT COIN ★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 網站主標頭 -->
+  <header class="site-header">
+    <div class="container">
+      <span class="site-kicker">8-BIT ARCADE PROJECT</span>
+      <h1 class="site-title">電腦遊戲製作課程專題 - MakeCode Arcade/Game:Bit</h1>
+      <p class="site-subtitle">RETRO PIXEL GAME SHOWCASE // SELECT YOUR STAGE</p>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- 專題簡介區塊 -->
+      <section class="pixel-panel pixel-panel--accent-cyan" aria-labelledby="intro-heading">
+        <h2 id="intro-heading" class="section-heading">
+          <span>專題簡介</span>
+          <span class="section-tag">ABOUT</span>
+        </h2>
+        <p class="intro-text">
+          歡迎來到「電腦遊戲製作」課程專題展示網站！本專題以 <strong>Microsoft MakeCode Arcade</strong> 作為開發平台，並可搭配 <strong>Game:Bit</strong> 掌上型遊戲機進行實體操作。
+        </p>
+        <p class="intro-text">
+          學生透過積木式程式設計與基礎遊戲邏輯，親手繪製 8-bit 像素精靈圖、規劃碰撞偵測、計分系統與難度曲線，完成三款經典風格的復古街機遊戲。點擊下方任一遊戲卡匣即可進入專屬介紹與試玩頁面！
+        </p>
+        <div class="stats-strip" aria-label="專題重點規格">
+          <div class="stat-chip"><strong>開發工具:</strong>MakeCode Arcade</div>
+          <div class="stat-chip"><strong>硬體平台:</strong>Game:Bit / 瀏覽器</div>
+          <div class="stat-chip"><strong>作品數量:</strong>3 款 8-bit 遊戲</div>
+          <div class="stat-chip"><strong>美術風格:</strong>Pixel Art 像素復古</div>
+        </div>
+      </section>
+
+      <!-- 三款遊戲列表區塊 -->
+      <section class="pixel-panel pixel-panel--accent-yellow" aria-labelledby="games-heading">
+        <h2 id="games-heading" class="section-heading">
+          <span>遊戲列表</span>
+          <span class="section-tag">SELECT GAME</span>
+        </h2>
+        <p class="intro-text">
+          請選擇你想探索的課程遊戲作品（Stage 01 ~ Stage 03），每個分頁皆包含完整遊戲規格表格與 MakeCode Arcade 線上試玩嵌入區塊。
+        </p>
+
+        <div class="game-grid">
+          <!-- 遊戲 1：瑪利歐吃香菇 -->
+          <article class="game-card game-card--mario">
+            <div class="game-card-header">
+              <span class="slot-number">NO.01</span>
+              <span class="genre-badge genre-badge--red">動作蒐集</span>
+            </div>
+            <div class="sprite-stage" aria-hidden="true">
+              <!-- 8-bit 像素香菇圖示 -->
+              <svg class="pixel-sprite" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="4" y="1" width="4" height="1" fill="#ff3864"/>
+                <rect x="2" y="2" width="8" height="1" fill="#ff3864"/>
+                <rect x="1" y="3" width="10" height="4" fill="#ff3864"/>
+                <rect x="3" y="2" width="2" height="2" fill="#f4f4f8"/>
+                <rect x="7" y="3" width="2" height="2" fill="#f4f4f8"/>
+                <rect x="2" y="5" width="1" height="1" fill="#f4f4f8"/>
+                <rect x="1" y="7" width="10" height="1" fill="#000000"/>
+                <rect x="3" y="7" width="6" height="4" fill="#ffe1b5"/>
+                <rect x="4" y="8" width="1" height="2" fill="#000000"/>
+                <rect x="7" y="8" width="1" height="2" fill="#000000"/>
+                <rect x="3" y="11" width="6" height="1" fill="#000000"/>
+              </svg>
+            </div>
+            <h3 class="game-card-title">1. 瑪利歐吃香菇</h3>
+            <p class="game-card-desc">
+              操控經典水管工角色在場地中閃避障礙與敵人，迅速吃下彈出的香菇來累積分數與延長挑戰時間！
+            </p>
+            <div class="game-card-meta">
+              難易度：★★☆☆☆ ｜ 目標：蒐集香菇、挑戰高分
+            </div>
+            <a class="btn-pixel btn-pixel--red game-card-cta" href="mario.html">
+              ► 進入遊戲介紹
+            </a>
+          </article>
+
+          <!-- 遊戲 2：隕石危機 -->
+          <article class="game-card game-card--asteroid">
+            <div class="game-card-header">
+              <span class="slot-number">NO.02</span>
+              <span class="genre-badge genre-badge--cyan">閃避射擊</span>
+            </div>
+            <div class="sprite-stage" aria-hidden="true">
+              <!-- 8-bit 像素隕石圖示 -->
+              <svg class="pixel-sprite" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="4" y="1" width="5" height="1" fill="#9aa2c9"/>
+                <rect x="2" y="2" width="8" height="2" fill="#7c84ad"/>
+                <rect x="1" y="4" width="10" height="4" fill="#636b94"/>
+                <rect x="2" y="8" width="8" height="2" fill="#4f567a"/>
+                <rect x="4" y="10" width="4" height="1" fill="#3a3f5c"/>
+                <rect x="3" y="3" width="2" height="2" fill="#00e5ff"/>
+                <rect x="7" y="5" width="2" height="2" fill="#3a3f5c"/>
+                <rect x="4" y="7" width="1" height="1" fill="#9aa2c9"/>
+                <rect x="9" y="1" width="2" height="1" fill="#ffcc00"/>
+                <rect x="10" y="2" width="1" height="1" fill="#ff8c00"/>
+              </svg>
+            </div>
+            <h3 class="game-card-title">2. 隕石危機</h3>
+            <p class="game-card-desc">
+              駕駛太空探測船穿梭於密集的隕石帶中，透過靈活走位躲避墜落巨石或發射雷射擊碎危險隕石！
+            </p>
+            <div class="game-card-meta">
+              難易度：★★★☆☆ ｜ 目標：生存並擊碎隕石
+            </div>
+            <a class="btn-pixel btn-pixel--cyan game-card-cta" href="asteroid.html">
+              ► 進入遊戲介紹
+            </a>
+          </article>
+
+          <!-- 遊戲 3：太空侵略者 -->
+          <article class="game-card game-card--invaders">
+            <div class="game-card-header">
+              <span class="slot-number">NO.03</span>
+              <span class="genre-badge genre-badge--green">經典射擊</span>
+            </div>
+            <div class="sprite-stage" aria-hidden="true">
+              <!-- 8-bit 像素外星人圖示 -->
+              <svg class="pixel-sprite" viewBox="0 0 11 8" shape-rendering="crispEdges">
+                <rect x="2" y="0" width="1" height="1" fill="#39ff14"/>
+                <rect x="8" y="0" width="1" height="1" fill="#39ff14"/>
+                <rect x="3" y="1" width="1" height="1" fill="#39ff14"/>
+                <rect x="7" y="1" width="1" height="1" fill="#39ff14"/>
+                <rect x="2" y="2" width="7" height="1" fill="#39ff14"/>
+                <rect x="1" y="3" width="2" height="1" fill="#39ff14"/>
+                <rect x="4" y="3" width="3" height="1" fill="#39ff14"/>
+                <rect x="8" y="3" width="2" height="1" fill="#39ff14"/>
+                <rect x="0" y="4" width="11" height="1" fill="#39ff14"/>
+                <rect x="0" y="5" width="1" height="2" fill="#39ff14"/>
+                <rect x="2" y="5" width="7" height="1" fill="#39ff14"/>
+                <rect x="10" y="5" width="1" height="2" fill="#39ff14"/>
+                <rect x="2" y="6" width="1" height="1" fill="#39ff14"/>
+                <rect x="8" y="6" width="1" height="1" fill="#39ff14"/>
+                <rect x="3" y="7" width="2" height="1" fill="#39ff14"/>
+                <rect x="6" y="7" width="2" height="1" fill="#39ff14"/>
+              </svg>
+            </div>
+            <h3 class="game-card-title">3. 太空侵略者</h3>
+            <p class="game-card-desc">
+              指揮地球防衛戰機左右移動並發射光束，在成群外星敵軍降落到防線前，將入侵艦隊全數殲滅！
+            </p>
+            <div class="game-card-meta">
+              難易度：★★★☆☆ ｜ 目標：守衛防線、清空敵群
+            </div>
+            <a class="btn-pixel btn-pixel--green game-card-cta" href="invaders.html">
+              ► 進入遊戲介紹
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 操作方式提醒區塊 -->
+      <section class="pixel-panel" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="section-heading">
+          <span>通用操作說明</span>
+          <span class="section-tag">HOW TO PLAY</span>
+        </h2>
+        <div class="controls-grid">
+          <div class="control-item">
+            <strong>移動控制：</strong><br>
+            使用鍵盤 <span class="key-cap">↑</span><span class="key-cap">↓</span><span class="key-cap">←</span><span class="key-cap">→</span> 或 <span class="key-cap">WASD</span> 移動角色，或操作 Game:Bit 方向鍵。
+          </div>
+          <div class="control-item">
+            <strong>動作 / 射擊：</strong><br>
+            按下 <span class="key-cap">A</span> / <span class="key-cap">Z</span> / <span class="key-cap">Space</span> 執行跳躍或射擊，對應 Game:Bit 實體 A 鍵。
+          </div>
+          <div class="control-item">
+            <strong>重新開始：</strong><br>
+            遊戲結束後，依畫面提示按 <span class="key-cap">A</span> 鍵或點擊模擬器工具列重新啟動關卡。
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-highlight">© 2026 COMPUTER GAME DESIGN PROJECT</span>
+      <p>電腦遊戲製作課程專題 ｜ 使用 Microsoft MakeCode Arcade &amp; Game:Bit 製作</p>
+    </div>
+  </footer>
+</body>
+</html>

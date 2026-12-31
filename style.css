@@ -1,0 +1,858 @@
+/* =========================================================
+   電腦遊戲製作課程專題 - MakeCode Arcade / Game:Bit
+   共享像素藝術 / 8-bit 復古街機樣式表 (style.css)
+   ========================================================= */
+
+/* ---------- 1. 色彩變數與設計 Token（8-bit 色板） ---------- */
+:root {
+  /* 背景層級 */
+  --bg-void: #0b0b18;
+  --bg-screen: #121226;
+  --bg-panel: #1a1a35;
+  --bg-panel-alt: #232347;
+  --bg-bezel: #2b2b4a;
+
+  /* 邊框與文字 */
+  --border-light: #f4f4f8;
+  --border-dim: #5c6396;
+  --text-main: #f4f4f8;
+  --text-muted: #b0b8e0;
+  --text-dark: #0b0b18;
+
+  /* 8-bit 強調色 */
+  --c-yellow: #ffcc00;   /* 金幣 / 標題 / 瑪利歐 */
+  --c-red: #ff3864;      /* 愛心 / 警示 / 香菇 */
+  --c-cyan: #00e5ff;     /* 霓虹藍 / 邊框 / 隕石危機 */
+  --c-green: #39ff14;    /* 1-UP / 開始鍵 / 太空侵略者 */
+  --c-purple: #b565ff;   /* 標籤 / 副標題 */
+  --c-orange: #ff8c00;   /* 提示 / 難度 */
+
+  /* 字體設定：像素字體 + 等寬備用字體 */
+  --font-display: 'Press Start 2P', 'DotGothic16', 'Courier New', monospace;
+  --font-body: 'DotGothic16', 'Press Start 2P', 'Courier New', 'Microsoft JhengHei', monospace;
+
+  /* 間距與陰影 */
+  --shadow-pixel: 6px 6px 0 #000000;
+  --shadow-pixel-sm: 4px 4px 0 #000000;
+  --border-width: 4px;
+  --max-width: 1080px;
+}
+
+/* ---------- 2. 基礎重設 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-void);
+  /* 復古像素點陣背景網格 */
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  overflow-x: hidden;
+  /* 像素邊緣銳利化 */
+  image-rendering: pixelated;
+  position: relative;
+}
+
+/* ---------- 3. CRT 螢幕掃描線與暗角效果 ---------- */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 無障礙焦點外框（符合像素風格） */
+a:focus-visible,
+button:focus-visible,
+iframe:focus-visible {
+  outline: 4px dashed var(--c-yellow);
+  outline-offset: 4px;
+}
+
+/* ---------- 4. 頁面容器 ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px 0 56px;
+}
+
+/* ---------- 5. 頂部街機 HUD 狀態列 ---------- */
+.hud-bar {
+  background-color: #05050d;
+  border-bottom: var(--border-width) solid var(--border-dim);
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--text-main);
+}
+
+.hud-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud-label {
+  color: var(--c-cyan);
+}
+
+.hud-value {
+  color: var(--c-yellow);
+}
+
+.blink {
+  animation: pixel-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+/* ---------- 6. 網站標頭 (Header) ---------- */
+.site-header {
+  background-color: var(--bg-screen);
+  border-bottom: var(--border-width) solid var(--c-yellow);
+  box-shadow: 0 6px 0 #000000;
+  padding: 34px 0 30px;
+  text-align: center;
+}
+
+.site-header--compact {
+  padding: 22px 0;
+  text-align: left;
+  border-bottom-color: var(--c-cyan);
+}
+
+.site-kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  background-color: var(--c-purple);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  border: 3px solid var(--border-light);
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.site-title {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--c-yellow);
+  text-shadow: 4px 4px 0 #000000, 0 0 12px rgba(255, 204, 0, 0.25);
+  margin-bottom: 12px;
+}
+
+.site-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 1.5vw, 0.92rem);
+  color: var(--c-cyan);
+  text-shadow: 3px 3px 0 #000000;
+  letter-spacing: 0.08em;
+}
+
+/* 分頁導覽列 */
+.subpage-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-mini-title {
+  font-size: 1.15rem;
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 #000000;
+}
+
+.brand-mini-sub {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  color: var(--c-cyan);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- 7. 像素按鈕元件 ---------- */
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  background-color: var(--c-yellow);
+  border: var(--border-width) solid var(--border-light);
+  box-shadow: var(--shadow-pixel-sm);
+  cursor: pointer;
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background-color 0.08s steps(2);
+}
+
+.btn-pixel:hover {
+  background-color: #ffe047;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.btn-pixel:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.btn-pixel--cyan {
+  background-color: var(--c-cyan);
+  color: var(--text-dark);
+}
+.btn-pixel--cyan:hover { background-color: #5eeeff; }
+
+.btn-pixel--green {
+  background-color: var(--c-green);
+  color: var(--text-dark);
+}
+.btn-pixel--green:hover { background-color: #79ff5c; }
+
+.btn-pixel--red {
+  background-color: var(--c-red);
+  color: var(--text-main);
+}
+.btn-pixel--red:hover { background-color: #ff6286; }
+
+.btn-pixel--dark {
+  background-color: var(--bg-panel-alt);
+  color: var(--text-main);
+  border-color: var(--border-dim);
+}
+.btn-pixel--dark:hover {
+  background-color: #303060;
+  border-color: var(--border-light);
+}
+
+.btn-pixel--sm {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+/* ---------- 8. 像素對話框 / 面板區塊 ---------- */
+.pixel-panel {
+  background-color: var(--bg-panel);
+  border: var(--border-width) solid var(--border-light);
+  box-shadow: var(--shadow-pixel);
+  padding: 26px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.pixel-panel--accent-cyan {
+  border-color: var(--c-cyan);
+  box-shadow: 6px 6px 0 #000000, inset 0 0 0 3px rgba(0, 229, 255, 0.2);
+}
+
+.pixel-panel--accent-yellow {
+  border-color: var(--c-yellow);
+  box-shadow: 6px 6px 0 #000000, inset 0 0 0 3px rgba(255, 204, 0, 0.18);
+}
+
+.pixel-panel--accent-green {
+  border-color: var(--c-green);
+  box-shadow: 6px 6px 0 #000000, inset 0 0 0 3px rgba(57, 255, 20, 0.18);
+}
+
+.pixel-panel--accent-red {
+  border-color: var(--c-red);
+  box-shadow: 6px 6px 0 #000000, inset 0 0 0 3px rgba(255, 56, 100, 0.2);
+}
+
+.pixel-panel--accent-red .game-hero-title {
+  color: var(--c-red);
+}
+
+.pixel-panel--accent-cyan .game-hero-title {
+  color: var(--c-cyan);
+}
+
+.pixel-panel--accent-red .badge-pixel {
+  border-color: var(--c-red);
+  color: var(--c-red);
+}
+
+.pixel-panel--accent-green .badge-pixel {
+  border-color: var(--c-green);
+  color: var(--c-green);
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 4px dashed var(--border-dim);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 #000000;
+}
+
+.section-tag {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  padding: 5px 8px;
+  background-color: var(--c-green);
+  color: var(--text-dark);
+  border: 2px solid #000000;
+  text-shadow: none;
+}
+
+.intro-text {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.intro-text:last-child {
+  margin-bottom: 0;
+}
+
+/* 重點數據小徽章 */
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat-chip {
+  background-color: var(--bg-screen);
+  border: 3px solid var(--border-dim);
+  padding: 8px 14px;
+  box-shadow: 3px 3px 0 #000000;
+  font-size: 0.9rem;
+}
+
+.stat-chip strong {
+  color: var(--c-cyan);
+  margin-right: 6px;
+}
+
+/* ---------- 9. 首頁遊戲列表卡片 (Game Grid) ---------- */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-screen);
+  border: var(--border-width) solid var(--border-light);
+  box-shadow: var(--shadow-pixel);
+  padding: 20px;
+  position: relative;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.game-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 #000000;
+}
+
+.game-card--mario { border-color: var(--c-red); }
+.game-card--asteroid { border-color: var(--c-cyan); }
+.game-card--invaders { border-color: var(--c-green); }
+
+.game-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+}
+
+.slot-number {
+  padding: 4px 8px;
+  background-color: var(--bg-panel-alt);
+  border: 2px solid var(--border-dim);
+  color: var(--c-yellow);
+}
+
+.genre-badge {
+  padding: 4px 8px;
+  border: 2px solid #000000;
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.genre-badge--red { background-color: var(--c-red); color: var(--text-main); }
+.genre-badge--cyan { background-color: var(--c-cyan); }
+.genre-badge--green { background-color: var(--c-green); }
+
+.sprite-stage {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background-color: #080814;
+  border: 3px solid var(--border-dim);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+.pixel-sprite {
+  width: 72px;
+  height: 72px;
+  shape-rendering: crispEdges;
+}
+
+.game-card-title {
+  font-size: 1.3rem;
+  color: var(--c-yellow);
+  text-shadow: 2px 2px 0 #000000;
+  margin-bottom: 10px;
+}
+
+.game-card-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.game-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  padding: 8px 10px;
+  background-color: var(--bg-panel);
+  border: 2px dashed var(--border-dim);
+  margin-bottom: 16px;
+}
+
+.game-card-cta {
+  width: 100%;
+}
+
+/* ---------- 10. 操作說明列 (首頁與分頁通用) ---------- */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.control-item {
+  background-color: var(--bg-screen);
+  border: 3px solid var(--border-dim);
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.key-cap {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 0 2px;
+  background-color: var(--text-main);
+  color: var(--text-dark);
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #5c6396;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  vertical-align: middle;
+}
+
+/* ---------- 11. 分頁遊戲標題區 ---------- */
+.game-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 4px dashed var(--border-dim);
+}
+
+.game-hero-title {
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  color: var(--c-green);
+  text-shadow: 4px 4px 0 #000000;
+  line-height: 1.3;
+}
+
+.game-hero-sub {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--c-yellow);
+  margin-top: 6px;
+}
+
+.game-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-pixel {
+  display: inline-block;
+  padding: 5px 10px;
+  background-color: var(--bg-screen);
+  border: 3px solid var(--c-cyan);
+  color: var(--c-cyan);
+  font-size: 0.85rem;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+/* ---------- 12. 遊戲規格表格 (.spec-table) ---------- */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: var(--border-width) solid var(--border-light);
+  box-shadow: var(--shadow-pixel-sm);
+  background-color: var(--bg-screen);
+}
+
+.spec-table caption {
+  text-align: left;
+  padding: 10px 14px;
+  background-color: var(--c-purple);
+  color: var(--text-main);
+  font-weight: 700;
+  border: var(--border-width) solid var(--border-light);
+  border-bottom: 0;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 3px solid var(--border-dim);
+}
+
+.spec-table tr:last-child th,
+.spec-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.spec-table thead th {
+  background-color: var(--bg-panel);
+  color: var(--c-cyan);
+  border-bottom: 4px solid var(--border-light);
+}
+
+.spec-table thead th:last-child {
+  width: auto;
+  border-right: 0;
+}
+
+.spec-table th {
+  width: 24%;
+  min-width: 130px;
+  background-color: var(--bg-panel-alt);
+  color: var(--c-yellow);
+  border-right: 3px solid var(--border-dim);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.spec-table td {
+  color: var(--text-main);
+}
+
+.spec-table tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.spec-table tbody tr:hover td {
+  background-color: rgba(0, 229, 255, 0.08);
+}
+
+/* ---------- 13. MakeCode Arcade 街機外框與 iframe 嵌入區 ---------- */
+.arcade-bezel {
+  max-width: 560px;
+  margin: 0 auto;
+  background-color: var(--bg-bezel);
+  border: 6px solid #000000;
+  outline: 4px solid var(--c-cyan);
+  box-shadow: 10px 10px 0 #000000;
+  padding: 18px 18px 22px;
+}
+
+.arcade-bezel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--c-yellow);
+}
+
+.power-led {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--c-red);
+  border: 2px solid #000000;
+  box-shadow: 0 0 8px var(--c-red);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* 官方 MakeCode Arcade 響應式 iframe 容器（維持 117.6% 比例） */
+.arcade-embed-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 117.6%;
+  background-color: #05050a;
+  border: 4px solid #000000;
+  box-shadow: inset 0 0 0 3px var(--border-dim);
+  overflow: hidden;
+}
+
+.arcade-embed-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: #05050a;
+}
+
+.arcade-bezel-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.embed-note {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background-color: var(--bg-screen);
+  border: 3px dashed var(--c-orange);
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+.embed-note code {
+  display: inline-block;
+  padding: 2px 6px;
+  background-color: #05050d;
+  color: var(--c-green);
+  border: 2px solid var(--border-dim);
+  font-family: 'Courier New', monospace;
+  word-break: break-all;
+}
+
+/* 分頁底部上/下一款導覽 */
+.page-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- 14. 頁尾 (Footer) ---------- */
+.site-footer {
+  background-color: #05050d;
+  border-top: var(--border-width) solid var(--border-dim);
+  padding: 22px 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-highlight {
+  color: var(--c-yellow);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ---------- 15. 響應式斷點 (RWD) ---------- */
+@media (max-width: 960px) {
+  .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .hud-bar {
+    font-size: 0.6rem;
+  }
+
+  .site-header {
+    padding: 24px 0 22px;
+  }
+
+  .pixel-panel {
+    padding: 18px 14px;
+    box-shadow: var(--shadow-pixel-sm);
+  }
+
+  .game-grid,
+  .controls-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .subpage-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 手機版規格表格改為清晰堆疊卡片式排列 */
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .spec-table th {
+    border-right: 0;
+    border-bottom: 2px dashed var(--border-dim);
+    padding: 10px 12px;
+    white-space: normal;
+  }
+
+  .spec-table td {
+    padding: 10px 12px 14px;
+    border-bottom: 4px solid var(--border-light);
+  }
+
+  .spec-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .arcade-bezel {
+    padding: 12px 10px 16px;
+    border-width: 4px;
+    box-shadow: 6px 6px 0 #000000;
+  }
+
+  .page-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-pager .btn-pixel {
+    width: 100%;
+  }
+}
+
+/* 尊重使用者減少動態效果的系統偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+  .btn-pixel,
+  .game-card {
+    transition: none;
+  }
+}
